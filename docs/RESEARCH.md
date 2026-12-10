@@ -1,6 +1,6 @@
 # Research notes: equal-positive-amplitude subset states
 
-These notes are a concise companion to the [complete manuscript](../PAPER.md). They state the mathematical model, derive the exact results represented in the code, and separate them from approximations and numerical evidence. They also retain additional audit derivations, including finite-size purity minimization. Entropies and logarithms use bits unless $`\ln`$ is written.
+These technical notes document the mathematical model and exact results represented in the code, and separate them from approximations and numerical evidence. They include the finite-size purity-minimization derivation used to interpret the implementation. The journal draft and its bibliography are maintained separately. Entropies and logarithms use bits unless $`\ln`$ is written.
 
 ## 1. Model and endpoints
 
@@ -165,7 +165,7 @@ The Page mean for a complex Haar-random pure state across a $`d`$-by-$`d`$ cut i
 S_{\mathrm{Page}}=\frac{H_{d^2}-H_d-\dfrac{d-1}{2d}}{\ln2},
 ```
 
-where $`H_j`$ is the $`j`$-th harmonic number. It is a reference average for a different ensemble, not an entropy ceiling. The ceiling is $`\log_2 d`$. Related work and ensemble distinctions are in [references](REFERENCES.md).
+where $`H_j`$ is the $`j`$-th harmonic number. It is a reference average for a different ensemble, not an entropy ceiling. The ceiling is $`\log_2 d`$.
 
 ## 7. Numerical evidence
 

@@ -1,41 +1,18 @@
-# Final repository review — 23 September 2026
+# Supporting-materials review — 10 December 2026
 
-**Result: the checks below passed.** This review covers the repository's scientific consistency, manuscript completeness, rendered typography, and citation guidance. It does not establish novelty or reconstruct missing historical numerical searches.
+This review covers the repository's scope, navigation, documentation checks, and retained evidence. The journal draft and its bibliography are maintained separately. The September release remains a historical snapshot; this organizational change does not create a new release.
 
-## Science and mathematical fidelity
+## Repository scope
 
-An independent review found no blocking mathematical error in the exact mean reduced state, average purity, asymptotic expansions and entropy bounds, or residue-ceiling proof. A separate comparison of the typographic revision against the preceding Markdown edition checked all 88 numbered equations, both abstract displays, and the inline mathematics. No changed exponent, missing term, altered inequality, misplaced index, or fraction-scope error was found.
+The active tree contains numerical code, experimental and validation scripts, released CSV/PNG evidence, concise technical derivations, and provenance/reproducibility documentation. The manuscript copy, standalone literature list, duplicate manuscript figures, source inventory, and manuscript-specific checks have been removed.
 
-The final edits distinguish the released sampled trajectories from retained historical peak estimates for $`n=10\text{–}30`$ in the abstract, introduction, peak discussion, and conclusion. The text no longer suggests that an upward finite-size trend identifies the $`3/4`$ purity boundary as an entropy-peak limit. Equation (12) explicitly states its real-coefficient assumption. These changes leave the reported numerical values and mathematical results intact.
+[PROVENANCE.md](../PROVENANCE.md) records the source and limits of the historical peak estimates. [REPRODUCIBILITY.md](../docs/REPRODUCIBILITY.md) distinguishes CSV redraws, local checks, and expensive simulations. Those records remain the repository's account of the available numerical evidence.
 
-## Rendered layout
+The [search-record recovery record](search_record_recovery.json) covers complete reachable Git history, GitHub release/Actions attachments, and four available archives. The June archives contain byte-identical copies of the retained local peak-check evidence. No original global-search records were recovered, and no duplicate evidence or paper assets were restored.
 
-The manuscript now follows the GitHub-native mathematics style of [Hopf-Frame-Compilation](https://github.com/GoGoKo699/Hopf-Frame-Compilation). Its 88 numbered equations and two abstract displays use mathematical fences; inline expressions use matching mathematical notation. Fractions, sums, radicals, matrices, and indices are typeset, and long displays use aligned rows. Equation numbers and reference anchors are retained. The same notation is used throughout the supporting research and audit documents.
+## Verification
 
-The final revision was inspected in GitHub's actual Markdown renderer at a desktop viewport of 1363 × 936 pixels, with a 929-pixel manuscript column. The manuscript rendered all 90 display formulas and 337 inline formulas, with no unrendered mathematical expressions, raw dollar delimiters, renderer error messages, or horizontal overflow in paragraphs, equations, tables, or images. All seven figures loaded and all 11 table rows were retained. Visual inspection included the mean-state equations (17)–(22) and the long appendix expansion (76). The research notes rendered all 14 display formulas and 103 inline formulas with the same checks passing.
-
-The preview exposed three compatibility issues that were corrected before delivery: an operator-name macro rejected by the renderer, equation tags that produced malformed vertical layouts, and ordinary inline delimiters that allowed Markdown to consume braces or parse subscripts as emphasis. The final documents use upright operator text, explicit equation labels, and GitHub's protected dollar-and-backtick inline syntax. The repository checks guard the first two regressions; rendered inspection remains necessary to assess complete layout and inline parsing.
-
-These measurements describe the inspected desktop layout, not every browser or viewport. No standalone TeX source or LaTeX build is required. A Markdown viewer needs math support to reproduce the rendered layout.
-
-## Automated verification
-
-| Check | Result |
-|---|---|
-| Unit and regression suite | 39 tests passed |
-| Exhaustive small systems | 65,550 nonempty supports at $`n=2`$ and $`n=4`$ checked |
-| Exact purity vs enumeration | Maximum absolute discrepancy $`1.12\times10^{-15}`$ or less |
-| Retained peak table and derived fits | All 11 rows consistent; maximum discrepancy $`3.56\times10^{-15}`$ or less |
-| Residue-control summaries | All 12,000 observations across 12 groups checked |
-| Seed replay | 36 sampled supports reproduced |
-| Dense-bulk implementation | 16,660 parameter pairs checked against the stated formula |
-| Manuscript inventory | 88 equation numbers, 33 references, seven figures, all original section/statement anchors, and 11 table rows retained |
-| Repository integrity | All 51 frozen evidence/license checksums unchanged; local paths and fragment links valid; no prohibited document sources or PDF artifacts |
-| Citation/package metadata | YAML and TOML parsed; public-paper title, authors, year, identifier, and DOI matched the official arXiv record |
-
-The dense-bulk check verifies implementation of the stated approximation, not its accuracy as a model of the ensemble. Small-system enumeration and seeded replay have the scope stated in the [scientific validation report](SCIENTIFIC_SANITY_CHECKS.md).
-
-Run the checks with:
+The supporting-materials cleanup is checked with:
 
 ```bash
 python scripts/run_smoke_tests.py
@@ -43,10 +20,17 @@ python scripts/final_scientific_validation.py
 python scripts/check_repository.py
 ```
 
-## Discovery and citation
+The repository checker retains native-math syntax validation, local paths and fragment links, and all frozen evidence/license checksums. It no longer requires a complete manuscript, its numbered objects, or a bibliography. The scientific validator continues to check the exact formulas, retained tables, and residue-control evidence independently of any draft.
 
-[llms.md](../llms.md) explains relevant research questions and links readers or retrieval systems to the appropriate manuscript, code, data, and provenance. The README and package metadata use descriptive research keywords. These additions aid interpretation and relevance assessment; they do not guarantee search indexing, ranking, or recommendations.
+All three commands passed on 10 December 2026:
 
-[CITING.md](../docs/CITING.md) and [CITATION.cff](../CITATION.cff) direct users to Ruge Lin, Germán Sierra, and José I. Latorre, *Arithmetic sequences as quantum states*, arXiv:2501.06292 [quant-ph] (2025), [doi:10.48550/arXiv.2501.06292](https://doi.org/10.48550/arXiv.2501.06292). The [official record](https://arxiv.org/abs/2501.06292), checked on this date, lists v1 submitted on 10 January 2025. The later repository manuscript has a different working title; users should also identify the repository commit for revised results, code, or data.
+- All 39 unit tests passed.
+- Scientific validation covered 65,550 exhaustively enumerated supports, 16,660 dense-bulk formula comparisons, all 11 retained peak-table rows, all 12,000 residue-control observations, and 36 seeded support replays.
+- All 51 frozen evidence/license checksums matched. Native mathematical syntax, local paths and Markdown fragments passed across all 14 Markdown documents, with no TeX/PDF artifacts in the active tree.
+- Focused checks of the extracted Markdown helper accepted valid math and links and rejected malformed delimiters/braces, missing files, and missing fragments.
 
-The remaining scientific and provenance questions are recorded in [SANITY_CHECK.md](../docs/SANITY_CHECK.md) and [PROVENANCE.md](../PROVENANCE.md).
+No claim about global peak-search recovery, novelty, or journal acceptance follows from these checks.
+
+## Attribution
+
+[CITING.md](../docs/CITING.md) and [CITATION.cff](../CITATION.cff) retain the authors' public-preprint and software/data attribution. These identify the work and version used; they are separate from the paper's bibliography.

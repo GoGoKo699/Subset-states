@@ -35,6 +35,6 @@ All seven CSV-based figure redraws and all seven reduced-run outputs completed s
 - The exact purity minimizer does not locate the mean von Neumann entropy maximum. No asymptotic entropy-peak exponent is proved.
 - The dense-bulk approximation lacks a uniform error theorem. Checking its implementation or algebra does not validate its accuracy throughout the parameter range.
 - A single spectrum and two selected states do not prove concentration or universality.
-- Existing sparse-state and fixed-size subset-state literature overlaps the broad framing. The targeted [literature check](REFERENCES.md) does not establish novelty of the revised contribution.
+- Existing sparse-state and fixed-size subset-state literature overlaps the broad framing. The targeted literature review did not establish novelty of the revised contribution; computational validation does not resolve that question.
 
 The cleanup makes the project inspectable and reproducible within the stated limits. It does not replace peer review or recover missing experiments.

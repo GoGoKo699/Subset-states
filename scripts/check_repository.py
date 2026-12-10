@@ -5,11 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-import re
 import sys
-from urllib.parse import unquote, urlsplit
 
-from check_manuscript import validate as validate_manuscript, validate_math
+from check_markdown import validate_local_links, validate_math
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {'.git', '.venv', 'venv', 'env', 'generated', '__pycache__', 'build', 'dist'}
@@ -17,7 +15,7 @@ FORBIDDEN = {'.tex', '.bib', '.sty', '.cls', '.aux', '.bbl', '.blg', '.pdf'}
 
 
 def main() -> None:
-    errors = validate_manuscript()
+    errors: list[str] = []
     manifest = json.loads((ROOT / 'validation/evidence_sha256.json').read_text())
     for name, expected in manifest['files'].items():
         path = ROOT / name
@@ -33,21 +31,15 @@ def main() -> None:
             errors.append(f'narrative text should be Markdown: {rel}')
         if path.suffix != '.md':
             continue
-        content = path.read_text()
+        content = path.read_text(encoding='utf-8')
         errors.extend(f'{rel}: {message}' for message in validate_math(content))
-        # This repository uses inline links without spaces or optional titles.
-        for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', content):
-            url = urlsplit(target)
-            if url.scheme or not url.path:
-                continue
-            if not (path.parent / unquote(url.path)).exists():
-                errors.append(f'broken local link in {rel}: {target}')
+        errors.extend(f'{rel}: {message}' for message in validate_local_links(content, path))
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         raise SystemExit(1)
     docs = sum(p.suffix == '.md' for p in files)
     print(f'PASS: {len(manifest["files"])} evidence checksums; {docs} Markdown documents; '
-          'manuscript inventory, figures, table and fragments; local link paths; no TeX/PDF artifacts.')
+          'native mathematics; local link paths and fragments; no TeX/PDF artifacts.')
 
 
 if __name__ == '__main__':
