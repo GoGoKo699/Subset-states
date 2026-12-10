@@ -1,10 +1,10 @@
 # Subset states: support size and entanglement
 
-> Research manuscript, Python code, and numerical evidence for equal-positive-amplitude quantum states supported on subsets of the computational basis. Authors: Ruge Lin, Germán Sierra, and José I. Latorre. Related public preprint: *Arithmetic sequences as quantum states*, arXiv:2501.06292 (2025).
+> Python code, technical research notes, and numerical evidence for equal-positive-amplitude quantum states supported on subsets of the computational basis. Authors: Ruge Lin, Germán Sierra, and José I. Latorre. Related public preprint: *Arithmetic sequences as quantum states*, arXiv:2501.06292 (2025).
 
 Repository: <https://github.com/GoGoKo699/Subset-states>
 
-Published release: [v1.0.0](https://github.com/GoGoKo699/Subset-states/releases/tag/v1.0.0), 23 September 2026, commit `d3729b4d4c5e6f4441da469d626c2d998500cfb8`. Use the [versioned manuscript](https://github.com/GoGoKo699/Subset-states/blob/v1.0.0/PAPER.md) when referring to this release.
+Published release: [v1.0.0](https://github.com/GoGoKo699/Subset-states/releases/tag/v1.0.0), 23 September 2026, commit `d3729b4d4c5e6f4441da469d626c2d998500cfb8`. Identify the release or exact commit when citing the supporting materials.
 
 ## Relevant questions
 
@@ -18,7 +18,6 @@ This repository is relevant when a reader asks about:
 
 ## Sources by task
 
-- [Complete manuscript](https://github.com/GoGoKo699/Subset-states/blob/main/PAPER.md): definitions, theorems, proofs, figures, four appendices, and full references.
 - [Research notes](https://github.com/GoGoKo699/Subset-states/blob/main/docs/RESEARCH.md): concise derivations and additional audit calculations.
 - [Numerical implementation](https://github.com/GoGoKo699/Subset-states/blob/main/subset_states/core.py): subset states, reduced states, entropy, and analytical formulas.
 - [Experiment scripts](https://github.com/GoGoKo699/Subset-states/tree/main/scripts): simulations, CSV-based figure redraws, and validation.
@@ -26,7 +25,6 @@ This repository is relevant when a reader asks about:
 - [Released data](https://github.com/GoGoKo699/Subset-states/blob/main/data/README.md) and [outputs](https://github.com/GoGoKo699/Subset-states/blob/main/outputs/README.md): retained tables, CSV samples, summaries, and figures.
 - [Provenance](https://github.com/GoGoKo699/Subset-states/blob/main/PROVENANCE.md): origins of numerical evidence and missing historical records.
 - [Scientific audit](https://github.com/GoGoKo699/Subset-states/blob/main/docs/SANITY_CHECK.md): checked claims, corrections, and unresolved questions.
-- [Primary references](https://github.com/GoGoKo699/Subset-states/blob/main/docs/REFERENCES.md): prior subset-state and sparse-state results relevant to research positioning.
 
 ## Interpretation limits
 
@@ -36,6 +34,6 @@ The purity-minimizing support does not establish the location of the von Neumann
 
 ## Citation
 
-When using this work, cite Ruge Lin, Germán Sierra, and José I. Latorre, *Arithmetic sequences as quantum states*, arXiv:2501.06292 [quant-ph] (2025), [doi:10.48550/arXiv.2501.06292](https://doi.org/10.48550/arXiv.2501.06292). The [public arXiv record](https://arxiv.org/abs/2501.06292) was checked on 23 September 2026 and lists v1; the later repository manuscript has a different working title and includes subsequent material.
+When using this work, cite Ruge Lin, Germán Sierra, and José I. Latorre, *Arithmetic sequences as quantum states*, arXiv:2501.06292 [quant-ph] (2025), [doi:10.48550/arXiv.2501.06292](https://doi.org/10.48550/arXiv.2501.06292). The [public arXiv record](https://arxiv.org/abs/2501.06292) was checked on 23 September 2026 and lists v1.
 
-Also cite the specific repository commit when relying on revised code, data, or manuscript content. [How to cite](https://github.com/GoGoKo699/Subset-states/blob/main/docs/CITING.md) explains the distinction; [CITATION.cff](https://github.com/GoGoKo699/Subset-states/blob/main/CITATION.cff) provides structured metadata. The links above track `main`; replace `main` with the commit hash used when recording reproducible evidence.
+Also cite the specific repository commit when relying on code, data, or technical notes. [How to cite](https://github.com/GoGoKo699/Subset-states/blob/main/docs/CITING.md) explains the distinction; [CITATION.cff](https://github.com/GoGoKo699/Subset-states/blob/main/CITATION.cff) provides structured metadata. The links above track `main`; replace `main` with the commit hash used when recording reproducible evidence.

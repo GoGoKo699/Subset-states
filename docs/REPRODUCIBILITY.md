@@ -33,7 +33,7 @@ python scripts/final_scientific_validation.py --output generated/scientific-vali
 
 Choose a new Markdown path; report writing rejects existing files and protected evidence destinations. Acceptance checks remain active under `python -O`. A passing report is limited to the checks it lists: it does not reconstruct the high-$`n`$ global searches or establish novelty.
 
-The repository check verifies frozen evidence hashes, local Markdown link paths, and the absence of standalone TeX/PDF artifacts. It does not fetch external links or inspect missing historical records.
+The repository check verifies frozen evidence hashes, native-math syntax, local Markdown link paths and fragments, and the absence of standalone TeX/PDF artifacts. It validates the supporting documentation without requiring the separately maintained journal draft or bibliography. It does not fetch external links or inspect missing historical records.
 
 ## Three figure workflows
 

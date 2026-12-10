@@ -1,0 +1,214 @@
+{
+  "checked_on": "2026-12-10",
+  "repository": "https://github.com/GoGoKo699/Subset-states",
+  "repository_main_before_cleanup": "d9a485aacbef19e9767c2d79236a014b34c1e6d0",
+  "outcome": "No original global peak-search records recovered from the inspected sources.",
+  "git_history": {
+    "shallow": false,
+    "reachable_commits": 38,
+    "unique_paths": 157,
+    "unique_blobs": 301,
+    "first_commit": "3cd0a877c0aebc120b4c80ccbdb078e7d49b9600",
+    "first_commit_date": "2026-06-08",
+    "refs": [
+      {
+        "ref": "refs/remotes/origin/cleanup/markdown-audit-2026-09-22",
+        "commit": "3a698e614330df77622909104ff7ae8c73e10806"
+      },
+      {
+        "ref": "refs/remotes/origin/integrate/full-manuscript-2026-09-23",
+        "commit": "86a5c272025d39d7d90bc9a473d9bb9b18ee564a"
+      },
+      {
+        "ref": "refs/remotes/origin/main",
+        "commit": "d9a485aacbef19e9767c2d79236a014b34c1e6d0"
+      },
+      {
+        "ref": "refs/remotes/origin/polish/native-github-math-2026-09-23",
+        "commit": "ebcf94720dec904f04929491f3996e3594dc2843"
+      },
+      {
+        "ref": "refs/remotes/origin/polish/release-metadata-2026-09-23",
+        "commit": "6d10e5051dc26930fd6ca857af3980dbbbb04380"
+      },
+      {
+        "ref": "refs/remotes/origin/publication-2026",
+        "commit": "69a7c1f3730e0e1db146ba5e18b3a015b498c9b4"
+      },
+      {
+        "ref": "refs/remotes/origin/review/release-sanity-layout-2026-09-23",
+        "commit": "235ddc4a257a271c3d4ba226638db18530c7e946"
+      },
+      {
+        "ref": "refs/tags/v1.0.0",
+        "commit": "d3729b4d4c5e6f4441da469d626c2d998500cfb8"
+      }
+    ],
+    "pull_request_heads_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pull_request_heads_additional_commits": 0,
+    "finding": "Table I and all retained local peak-check CSVs were already present at the first commit, which describes the procedure as local verification around imported peak estimates."
+  },
+  "github_attachments": {
+    "release_tags_checked": [
+      "v1.0.0"
+    ],
+    "release_asset_count": 0,
+    "actions_artifact_count": 0
+  },
+  "archives_checked": [
+    {
+      "name": "Subset States.zip",
+      "saved_on": "2026-06-10",
+      "size_bytes": 3089115,
+      "sha256": "430635615525fce3ffe03f3dc2135c6617f48acb9d6ab4fb4ba6598338a4d03a",
+      "matching_peak_csv_files": 15,
+      "matching_peak_png_files": 7,
+      "peak_plot_pdfs_not_restored": 7,
+      "new_global_search_records": 0,
+      "contents": "project code, existing evidence, and paper files"
+    },
+    {
+      "name": "Subset states project.zip",
+      "saved_on": "2026-06-09",
+      "size_bytes": 3088865,
+      "sha256": "cb5e19c85d6277da0364cbe64be6425b04ce5575301fde1d3a51c91c39dac104",
+      "matching_peak_csv_files": 15,
+      "matching_peak_png_files": 7,
+      "peak_plot_pdfs_not_restored": 7,
+      "new_global_search_records": 0,
+      "contents": "project code, existing evidence, and paper files"
+    },
+    {
+      "name": "Subset_States(1).zip",
+      "saved_on": "2026-08-17",
+      "size_bytes": 203414,
+      "sha256": "acbf18f94d0b528f30bdbbcef1393fd15a540a7f3e38d9e02f29e652478f5987",
+      "matching_peak_csv_files": 0,
+      "matching_peak_png_files": 0,
+      "peak_plot_pdfs_not_restored": 0,
+      "new_global_search_records": 0,
+      "contents": "paper source, bibliography, and figure PDFs only"
+    },
+    {
+      "name": "Subset_States.zip",
+      "saved_on": "2026-12-10",
+      "size_bytes": 202638,
+      "sha256": "96af65cc663b819defb4e42933c43ddf6ad77bad4294705a38b5ffa3a3525014",
+      "new_global_search_records": 0,
+      "contents": "paper source, bibliography, and seven figure PDFs only"
+    }
+  ],
+  "files_identical_in_both_june_archives_and_current_repository": [
+    {
+      "path": "data/peak_verification_schedule.csv",
+      "sha256": "d527a7661297d573083879e73bd313e2bf5470ea21ec8515cf5611bde19831f4"
+    },
+    {
+      "path": "data/table_i_peaks.csv",
+      "sha256": "2412f162f2b6901202423f85ee777be95682b2cc43e311bb52a651df193aecae"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n10.png",
+      "sha256": "35d856494c607b153dee58c0570a0a9360784727f6319d8dbd001bc4f91a9a81"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n10_fit.csv",
+      "sha256": "5b76e14c4a7e0731ac4ae22f79ef2a7fed96f0837fed45e479ec9661cba1c292"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n10_samples.csv",
+      "sha256": "e9526315250aae7327ac4624929add981ddffc57ef809c4a7effaafe876498a4"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n12.png",
+      "sha256": "4903c423ee0055169cc46daff9e5a76b00a65a664491ae476b1a19236ff5c295"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n12_fit.csv",
+      "sha256": "48fb372e58be43cc916885343c7ea2924ad23a5d10dbd827dd00271becd7def0"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n12_samples.csv",
+      "sha256": "cc4584c5cf0f8d925098f04d9c8324d364332dd1f1b1a9c5f53167f477b54a1f"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n14.png",
+      "sha256": "ea2b6feb1e100dca65e1003ef6d8c55cf86186d00837f3483509da596d3f7b89"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n14_fit.csv",
+      "sha256": "a8f1d30d5b62bed9cedb777950e59fc7d87d350ad96e9eca55864fbf460a58ec"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n14_samples.csv",
+      "sha256": "112cd6bbf8253052cc2ca7b748007fa7fd5a7a84cc88e6ff038f325f84226cc1"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n16.png",
+      "sha256": "a4941f80388b274ffc30d3f1198f1706b20491f40873c4498776b6d9a9c48933"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n16_fit.csv",
+      "sha256": "cb9686603168d755e72b940c5fc153b6e56929bba0053edf03e112cc39974d77"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n16_samples.csv",
+      "sha256": "4e9bf5383a0cb7e5ee778304460c07f9af59640d1b6a46b0491de1aec20ae78c"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n18.png",
+      "sha256": "47d2e59c22d11d3e250909ff1d2d7b162e03073b30ed1c4eb56e3daa1e91326c"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n18_fit.csv",
+      "sha256": "7f576cb540caf8cd7953d0db4c02b6e68715d35c60589922011223d4708c7c9a"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n18_samples.csv",
+      "sha256": "b149f773f7ad582e886bc44566b2d406385068a1363899d52183406e3724d9a1"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n20.png",
+      "sha256": "1192700001850167069c8ef752dcc1a26b45a3b28cc331b2d9376283fca12779"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n20_fit.csv",
+      "sha256": "6ff25aa3fb955e39ae8f1a5be04f1f3b516839ddfbb65e68b8177dd1a8902fe0"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_n20_samples.csv",
+      "sha256": "81bfc8a7ff9496b566ac5eaa5f444aced13c11d2c5e751b99c21d275566bac80"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_summary.csv",
+      "sha256": "176b037441c910c6da0bc2edfd37a2f8302afc308cc82bfd6e56baf1368175b2"
+    },
+    {
+      "path": "outputs/peak_verification/peak_verification_summary.png",
+      "sha256": "91093b361683327f39dbd9bfa0f981dc1e52d51b5684d78f2756ca5062f3e16e"
+    }
+  ],
+  "retained_local_check_grid_rows": 114,
+  "retained_local_check_n": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "not_recovered": [
+    "original global-search grids and per-state peak samples",
+    "original global-search execution logs, saved supports, and uncertainty records",
+    "peak-search data for n=22,24,26,28,30"
+  ],
+  "scope_limit": "This records the inspected reachable history, GitHub attachments, and available archives. It does not establish whether additional records exist in unavailable author storage. Saved-on dates identify archive availability, not simulation execution dates.",
+  "restoration_decision": "The recovered archive copies duplicate existing CSV/PNG evidence. No duplicates or manuscript assets were added, and no historical local-fit uncertainty was relabeled as global-search uncertainty."
+}

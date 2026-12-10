@@ -1,34 +1,33 @@
 # Subset states: support size and entanglement
 
-**Release:** [v1.0.0](https://github.com/GoGoKo699/Subset-states/releases/tag/v1.0.0), published 23 September 2026. [Read the release manuscript](https://github.com/GoGoKo699/Subset-states/blob/v1.0.0/PAPER.md) or see the [changelog](CHANGELOG.md).
+**Release:** [v1.0.0](https://github.com/GoGoKo699/Subset-states/releases/tag/v1.0.0), published 23 September 2026. See the [changelog](CHANGELOG.md).
 
 How does entanglement change when an equal-positive-amplitude quantum state occupies more computational-basis labels? A single label and the full basis both give product states. Random supports in between can give high bipartite entanglement.
 
-This repository contains the [complete Markdown manuscript](PAPER.md), exact finite-ensemble formulas, numerical experiments, and released evidence for that question. The manuscript includes its proofs, appendices, figures and captions, numerical table, author declarations, and full bibliography. **The exact mean-state and purity results survive the September 2026 sanity check. The asymptotic location of the von Neumann entropy maximum and the novelty of the revised research contribution remain unresolved.**
+This repository provides Python code, technical research notes, numerical experiments, and released evidence for that question. The notes explain the exact finite-ensemble formulas, while the reproducibility and provenance records document the supporting calculations and their limits. **The exact mean-state and purity results survive the September 2026 sanity check. The asymptotic location of the von Neumann entropy maximum and the novelty of the revised research contribution remain unresolved.**
 
-The related public preprint is [*Arithmetic sequences as quantum states* (2025), arXiv:2501.06292v1](https://arxiv.org/abs/2501.06292v1), by Ruge Lin, Germán Sierra, and José I. Latorre. “Support-size entanglement trajectories of random subset states” was the working title of a later revision; it is not the title of the current arXiv record checked on 23 September 2026.
+The related public preprint is [*Arithmetic sequences as quantum states* (2025), arXiv:2501.06292v1](https://arxiv.org/abs/2501.06292v1), by Ruge Lin, Germán Sierra, and José I. Latorre.
 
 ## When to use this repository
 
 Use this project to study **random subset states, support size and bipartite entanglement**, or to reproduce equal-positive-amplitude state experiments. It provides exact mean reduced states and purity formulas for fixed-cardinality supports, entropy bounds, finite spectral and Rényi-entropy comparisons, and almost-prime state controls that match cardinality and low-bit residues.
 
-Start with the manuscript for derivations, the reproducibility guide for experiments, and the provenance record before reusing numerical results. The [reader and LLM guide](llms.md) maps these topics to the relevant source files and their limits.
+Start with the technical research notes for derivations, the reproducibility guide for experiments, and the provenance record before reusing numerical results. The [reader and LLM guide](llms.md) maps these topics to the relevant source files and their limits.
 
 ## Read the project
 
 | Document | Purpose |
 |---|---|
-| [Full manuscript](PAPER.md) | Complete paper, including all four appendices and 33 references |
-| [Manuscript integration record](paper/INTEGRATION.md) | Source identity, content coverage, conversion choices, and audit annotations |
 | [Research notes](docs/RESEARCH.md) | Concise mathematical guide and additional audit derivations |
+| [Numerical implementation](subset_states/core.py) | State construction, entropies, and analytical formulas |
+| [Data inventory](data/README.md) and [output inventory](outputs/README.md) | Retained tables, samples, summaries, and figures |
 | [Sanity check](docs/SANITY_CHECK.md) | Findings, corrections, and limits of the validation |
-| [Final repository review](validation/RELEASE_CHECK.md) | Final science, mathematical fidelity, visual layout, and citation checks |
+| [Repository review](validation/RELEASE_CHECK.md) | Supporting-materials scope and validation results |
 | [Provenance](PROVENANCE.md) | What the released data can and cannot substantiate |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Commands, environments, and computational costs |
-| [References](docs/REFERENCES.md) | Verified primary sources and the open novelty question |
 | [How to cite](docs/CITING.md) | Public arXiv citation and attribution for the exact code or data used |
 
-All research prose is Markdown with GitHub-native rendered mathematics: inline formulas and display equations use math syntax directly inside Markdown. There are no standalone TeX documents, bibliography builds, or PDF workflows. Python code, CSV evidence, PNG figures, and machine-readable metadata retain their useful formats.
+Technical notes use Markdown with GitHub-native rendered mathematics. Python code, CSV evidence, PNG figures, and machine-readable metadata retain their useful formats.
 
 ## What is established?
 
@@ -74,4 +73,4 @@ Please cite the public arXiv paper when using this work:
 
 > Ruge Lin, Germán Sierra, and José I. Latorre. *Arithmetic sequences as quantum states*. arXiv:2501.06292 [quant-ph] (2025). [doi:10.48550/arXiv.2501.06292](https://doi.org/10.48550/arXiv.2501.06292).
 
-For this revised implementation, manuscript, or released data, also identify the release tag or repository commit and the files used. See [How to cite](docs/CITING.md) for the v1.0.0 citation and [CITATION.cff](CITATION.cff) for machine-readable metadata. The existing [MIT license](LICENSE) and author attribution are preserved.
+For the implementation, technical notes, or released data, also identify the release tag or repository commit and the files used. See [How to cite](docs/CITING.md) for the v1.0.0 citation and [CITATION.cff](CITATION.cff) for machine-readable metadata. The existing [MIT license](LICENSE) and author attribution are preserved.

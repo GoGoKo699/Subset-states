@@ -1,5 +1,13 @@
 # Changelog
 
+## Supporting-materials scope — 2026-12-10
+
+- Scoped the active repository to code, data, technical notes, validation, and numerical provenance; the journal draft and its bibliography are maintained separately.
+- Removed the manuscript copy, standalone literature list, duplicate manuscript figures, source manifest, and manuscript-specific inventory checks.
+- Retained generic mathematical-syntax and local-link validation alongside the frozen-evidence and scientific checks.
+- Recorded a recovery search through complete reachable Git history and four available archives. The June archives reproduce the retained local peak evidence byte for byte; no original global-search records were recovered.
+- Updated navigation and package links to the supporting materials. Historical releases remain versioned records of their original contents.
+
 ## Post-release metadata — 2026-09-23
 
 - Aligned package and citation version labels to the published v1.0.0 release and recorded its publication date.
