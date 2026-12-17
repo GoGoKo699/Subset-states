@@ -1,4 +1,6 @@
-# Scientific sanity checks
+# Scientific sanity checks — September 2026
+
+This is the inherited validation report. The December analysis adds separate entropy identity and numerical checks documented in [the supporting-materials review](RELEASE_CHECK.md).
 
 **Status: PASS for the checks listed below.**
 

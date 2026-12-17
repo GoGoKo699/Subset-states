@@ -1,4 +1,21 @@
-# Supporting-materials review — 10 December 2026
+# Supporting-materials reviews
+
+## Entropy-maximum integration — 17 December 2026
+
+The technical note now contains the asymptotic entropy maximum, controlled random matrix correction, fixed-size transfer, Page criterion, width and simultaneous trajectory concentration. The mean-purity result remains separate. The new numerical data are from prescribed-size experiments and do not restore any missing global-search records.
+
+The local checks for this update cover 39 existing regression tests, the existing exhaustive scientific validation, all seven inherited CSV figure redraws, and the new tests:
+
+- 4,752 exact rational array/parameter combinations at dimensions 2 and 3.
+- 65,536 binary arrays and 3,932,160 directed swaps at dimension 4, including the block-reflection identity and entropy separation bound.
+- Sparse spectral correction integral and simplified mean-purity derivative.
+- 27,488 individual numerical records, 15 paired contrasts and the historical point-estimate comparison.
+- Replay of the first two seeds at 14 qubits from each of the two new experiments.
+- All 51 inherited evidence/license hashes and 21 new CSV hashes, including exact reconstruction of the two raw streams.
+
+The new validations and reduced simulation are included in the scientific-tests workflow. See [the data guide](../data/entropy_maximum/README.md) for commands and [the technical note](../docs/ENTROPY_MAXIMUM.md) for the analytic results. These checks are scoped to the listed identities and numerical records, with no claim of external peer review, priority, or exact finite-size global optimization. No new release has been created.
+
+## Supporting-materials scope — 10 December 2026
 
 This review covers the repository's scope, navigation, documentation checks, and retained evidence. The journal draft and its bibliography are maintained separately. The September release remains a historical snapshot; this organizational change does not create a new release.
 
