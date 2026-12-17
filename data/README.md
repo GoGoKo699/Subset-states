@@ -1,6 +1,6 @@
 # Released data
 
-These inherited CSV files are preserved as evidence. Regeneration defaults write under `generated/`; they do not replace these files.
+The December [entropy-maximum data](entropy_maximum/README.md) add controlled, seeded numerical records and error-decomposition evidence in a separate directory. The inherited CSV files listed below are preserved as evidence. Regeneration defaults write under `generated/`; they do not replace these files.
 
 | File | Contents |
 |---|---|

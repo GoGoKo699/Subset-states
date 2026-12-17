@@ -25,5 +25,9 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python scripts/run_smoke_tests.py
       - run: python scripts/final_scientific_validation.py
+      - run: python scripts/validate_entropy_identities.py
+      - run: python scripts/validate_entropy_maximum.py
+      - run: python scripts/entropy_maximum_experiment.py --workers 2
+      - run: python scripts/validate_entropy_maximum.py --smoke-dir generated/entropy_maximum/smoke
       - run: python scripts/check_repository.py
       - run: python scripts/reproduce_publication_figures.py

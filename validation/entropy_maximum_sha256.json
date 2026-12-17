@@ -1,0 +1,31 @@
+{
+  "algorithm": "sha256",
+  "record_date": "2026-12-17",
+  "files": {
+    "data/entropy_maximum/historical_comparison.csv": "e1968f1c120d55a728afd1a58de7b4160f99ae4be49cf67211b206e52a849f24",
+    "data/entropy_maximum/paired.csv": "7a72fc5f9774b9c15811b76bff798301fc80b2577337fc8b196aa27e962070cd",
+    "data/entropy_maximum/profiles.csv": "bed9072976d51f1a69878d564ad33630f79fd3dfff7037ccb107c1161ab14a35",
+    "data/entropy_maximum/profiles_raw_01.csv": "91860357e35fda4c143f4b6d44dea0ab5eeba5afd88f030fe4734c6565dbb3ff",
+    "data/entropy_maximum/profiles_raw_02.csv": "cf896f762bada188da517373b836943f2f525ee07ce1b2ce75137c13e6f2d4a0",
+    "data/entropy_maximum/profiles_raw_03.csv": "267c0443455666641bfa9ee03905b06d3203cc19c22f269696364d90c17465aa",
+    "data/entropy_maximum/profiles_raw_04.csv": "c3cc39c48aba99a7edf241221e9cab2709baab8998bde25620755596df8b557a",
+    "data/entropy_maximum/profiles_raw_05.csv": "67e2a08ec0d02aaf5c82ad4e8f0b6e7985f49fb45a88bfe26023aac6bf283263",
+    "data/entropy_maximum/profiles_raw_06.csv": "bad7d1113d358998d1079a1ee07f855c165939d882c72ee2bdc646f278142772",
+    "data/entropy_maximum/profiles_raw_07.csv": "72f6e9144272ebba9f4d68577612dfa2f22f360c8229abff1f10f9f2de0de689",
+    "data/entropy_maximum/profiles_raw_08.csv": "ec271a668edd9b7b16ecf2ace33221c21a3209bdf1b1bcae8c60833fbc8b9073",
+    "data/entropy_maximum/profiles_raw_09.csv": "d7fd2bac495842b8178760116d70a10852408bf84538fd4b139eb65dc2c8594e",
+    "data/entropy_maximum/profiles_raw_10.csv": "f53fc887dc73451b834d8fa96797aaa1a9b6047782d88a026f365b037f75e0b6",
+    "data/entropy_maximum/profiles_raw_11.csv": "88c8ddb6fca09b6078b865be5c2300ffd96bfe62e9e00cabe9a9dd1d2dec47e0",
+    "data/entropy_maximum/profiles_raw_12.csv": "ffc568936c64ceb2c8f301c5b79fabe848877100582431d2abe5f9c7e2de19ca",
+    "data/entropy_maximum/profiles_raw_13.csv": "c2f7edc3cbc5e0cfa1e9871f6a956ddad984fb7c6164acbe7e751a7034f6c53c",
+    "data/entropy_maximum/summary.csv": "33d1b23ae90ddc5bd3a04ec8624033397f33dc13b6b3449484e770648c33f0da",
+    "data/entropy_maximum/trajectories_01.csv": "0429d0fd188859dbc59e2f82398bebedb9524dfaad1001439d314d241d982950",
+    "data/entropy_maximum/trajectories_02.csv": "9acf7e1c206a2142140a8d995d9e5d5c3a3a4f0dac7864bfe5b54c2b34b3c645",
+    "data/entropy_maximum/trajectories_03.csv": "7e96cf534e09f9ad22334ba062a832935679ff201bf2cc9969f3e03569e7da5e",
+    "data/entropy_maximum/trajectories_04.csv": "c9e290491d2ba7526ebb72dff136f21ac6f939952722074b7663f1b8f03af68f"
+  },
+  "reconstructed_raw_csv_sha256": {
+    "profiles_raw.csv": "ec827cdb368b31f82e647a1bb4d7a084e46e97c1d4c4fedfb984072741b6afde",
+    "trajectories.csv": "fdcc6f1d4d8c6ad5fd5e53c48ec562593ea891b6cdb7b69cd34bc08acf5c328b"
+  }
+}

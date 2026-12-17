@@ -12,6 +12,8 @@ python -m pip install -r requirements.txt
 
 The cleanup was checked with Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, and Matplotlib 3.10.8. For those numerical package versions use `python -m pip install -r requirements-tested.txt`. That file pins the direct dependencies, not every transitive dependency or BLAS implementation. CI checks the supported Python 3.10 and 3.12 configurations against the dependency ranges in `requirements.txt`.
 
+The December entropy checks additionally use SymPy for exact rational and symbolic tests (version 1.14.0 tested).
+
 Matplotlib uses its own math-text renderer for plot labels, with external TeX disabled. No document compiler is required.
 
 ## Scientific validation
@@ -20,6 +22,8 @@ Matplotlib uses its own math-text renderer for plot labels, with external TeX di
 python scripts/run_smoke_tests.py
 python scripts/final_scientific_validation.py
 python scripts/validate_residue_results.py
+python scripts/validate_entropy_identities.py
+python scripts/validate_entropy_maximum.py
 python scripts/check_repository.py
 ```
 
@@ -34,6 +38,12 @@ python scripts/final_scientific_validation.py --output generated/scientific-vali
 Choose a new Markdown path; report writing rejects existing files and protected evidence destinations. Acceptance checks remain active under `python -O`. A passing report is limited to the checks it lists: it does not reconstruct the high-$`n`$ global searches or establish novelty.
 
 The repository check verifies frozen evidence hashes, native-math syntax, local Markdown link paths and fragments, and the absence of standalone TeX/PDF artifacts. It validates the supporting documentation without requiring the separately maintained journal draft or bibliography. It does not fetch external links or inspect missing historical records.
+
+## December entropy-maximum experiments
+
+The [new data guide](../data/entropy_maximum/README.md) specifies the two independent sets of seeds, sizes, sample counts, and commands to regenerate or verify the records. The validator recomputes statistics and the prediction error decomposition from the individual samples. The separate identity checks use exact rational arithmetic at matrix dimensions 2 and 3 and exhaustive enumeration at dimension 4. These finite checks support the analytical estimates documented in the [technical note](ENTROPY_MAXIMUM.md).
+
+The new simulation workflow writes to `generated/`. No historical source data are overwritten. The stored samples extend to 22 qubits. They are prescribed-size comparisons, leaving the original global-search data limitations unchanged.
 
 ## Three figure workflows
 
@@ -67,6 +77,8 @@ The default schedule reaches dimensions that can be expensive with dense exact e
 
 ## Evidence protection
 
-[The manifest](../validation/evidence_sha256.json) records all 50 released CSV/PNG files and the original license. `generated/` is ignored by Git. The manifest's hashes were computed from the pre-cleanup commit and checked against the working tree; they must not be silently regenerated to hide a mismatch.
+[The inherited manifest](../validation/evidence_sha256.json) records all 50 released CSV/PNG files and the original license. `generated/` is ignored by Git. The manifest's hashes were computed from the pre-cleanup commit and checked against the working tree; they must not be silently regenerated to hide a mismatch.
+
+[The December manifest](../validation/entropy_maximum_sha256.json) freezes the new CSVs separately. The repository checker validates both manifests.
 
 See [provenance](../PROVENANCE.md) for original-data limitations and [the sanity check](SANITY_CHECK.md) for corrections made during this cleanup.

@@ -9,6 +9,7 @@ The repository maintains code, data, technical notes, and the numerical provenan
 | Material | What can be checked | Remaining limitation |
 |---|---|---|
 | Exact mean-state, purity, diagonal-entropy and residue formulas | Derivations in the [research notes](docs/RESEARCH.md), independent enumeration, production-code comparisons | Enumeration alone is not a proof for arbitrary size |
+| [December entropy-maximum experiments](data/entropy_maximum/README.md) | 27,488 sample records across two independently seeded experiments, aggregate statistics, prediction error decomposition | Only prescribed support sizes, no finite-size global optimality claim |
 | `data/table_i_peaks.csv` | Transcription of Table I in the [2025 preprint](https://arxiv.org/html/2501.06292v1), arithmetic regressions, agreement with released derived tables | No complete original global-search records, raw peak samples, search uncertainty or full execution provenance |
 | `outputs/peak_verification/` | Local grids and quadratic fits for $`n = 10, 12, 14, 16, 18, 20`$ | These are neighborhood checks around given centers, not global rediscovery; files named `samples` hold aggregate statistics at each $`M`$ |
 | `outputs/fig1/` | Released individual entropy samples and summaries | Support labels and a full original execution manifest are absent |
@@ -18,6 +19,14 @@ The repository maintains code, data, technical notes, and the numerical provenan
 | `outputs/fig7/` | Partition entropy samples for two selected $`n = 20`$ states | Does not establish a uniform statement about all supports or all cuts |
 
 CSV files and retained PNGs are unchanged by the cleanup. Their SHA-256 checksums are recorded in [the evidence manifest](validation/evidence_sha256.json), alongside the original license. This freezes the inherited evidence; it does not certify the original data-generation process.
+
+## December entropy-maximum evidence
+
+Two independently seeded experiments from 17 December 2026 supplement the historical release. The profile experiment contains 23,552 support evaluations from 384 independent random orderings at 14 and 18 qubits. The separate four-size experiment contains 3,936 support evaluations from 984 independent orderings at 14, 16, 18, 20 and 22 qubits. Within each ordering all sizes are paired. Both the original and centred entropies were calculated by direct diagonalization. The sample records and aggregate CSV files are in [data/entropy_maximum](data/entropy_maximum/README.md), with seed and workflow details. The raw CSV files are divided into ordered shards, with a repeated header for each shard.
+
+The [new entropy evidence manifest](validation/entropy_maximum_sha256.json) records hashes for these CSV files and the reconstructed byte-identical original raw streams. The environment used for the recorded calculations was Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. Both seeded simulations were repeated before integration with identical CSV records in that environment.
+
+The derived historical comparison uses the eleven published Table I point estimates and an analytic prediction. It supplies no missing original peak-search observations. The paired experiment tests four prescribed sizes, and its standard errors describe variation across the independent orderings. The asymptotic entropy-maximum result in [the technical note](docs/ENTROPY_MAXIMUM.md) comes from the analytical argument, independent of the historical regressions. The new checks leave the historical recovery record unchanged.
 
 ## Retained peaks and finite fits
 
@@ -32,7 +41,7 @@ The unweighted regressions recomputed from the CSV are:
 
 The slopes differ by roughly 1.01% and 1.43%, respectively, relative to the full-range slopes. This is a descriptive sensitivity check. It supplies neither missing uncertainty estimates nor a proof that the historical estimates are unbiased. Regression standard errors describe scatter of the rounded table entries, not uncertainty in the original search.
 
-The effective ratio $`\log_2 \widehat{M}/n`$ grows from about 0.674 to 0.694 across the table. These finite observations establish no limiting exponent. In particular, the purity crossover at exponent $`3/4`$ does not predict convergence of the entropy maximizer to that exponent. An entropy slope above $`1/2`$ also cannot persist asymptotically, since $`S \le n/2`$.
+The effective ratio $`\log_2 \widehat{M}/n`$ grows from about 0.674 to 0.694 across the table. These finite observations alone establish no limiting exponent. The separate December analytical result proves the limiting exponent and its logarithmic correction. In particular, the purity crossover at exponent $`3/4`$ does not predict convergence of the entropy maximizer to that exponent. An entropy slope above $`1/2`$ also cannot persist asymptotically, since $`S \le n/2`$.
 
 ## Search-record recovery — 10 December 2026
 

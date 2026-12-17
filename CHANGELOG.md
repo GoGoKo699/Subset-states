@@ -1,5 +1,12 @@
 # Changelog
 
+## Entropy maximum — 2026-12-17 (unreleased)
+
+- Added the controlled sparse covariance entropy correction, fixed-cardinality transfer, uniform-component separation bound, mean-entropy maximum and width, Page criterion, and simultaneous trajectory concentration in the [technical notes](docs/ENTROPY_MAXIMUM.md).
+- Added the new paired-size experiment and profile records, their reproduction and validation tools, and the exact decomposition of prediction error. The historical estimates remain a separate data source.
+- Added finite algebraic, spectral-integral and exhaustive checks for the new analysis. Retained the September release and its numerical evidence without modification.
+- Updated project navigation and provenance for the current results. No manuscript file, bibliography, or manuscript-specific figures were added.
+
 ## Supporting-materials scope — 2026-12-10
 
 - Scoped the active repository to code, data, technical notes, validation, and numerical provenance; the journal draft and its bibliography are maintained separately.

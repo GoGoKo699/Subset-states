@@ -1,6 +1,6 @@
 # Research notes: equal-positive-amplitude subset states
 
-These technical notes document the mathematical model and exact results represented in the code, and separate them from approximations and numerical evidence. They include the finite-size purity-minimization derivation used to interpret the implementation. The journal draft and its bibliography are maintained separately. Entropies and logarithms use bits unless $`\ln`$ is written.
+These notes document the model, exact finite-ensemble formulas, legacy approximations and numerical controls represented in the code. The [December entropy-maximum note](ENTROPY_MAXIMUM.md) establishes the asymptotic maximum, Page criterion, limiting profile and concentration theorem and explains the random matrix correction underlying these results. Entropies use bits here unless indicated otherwise. Natural logarithms are written as $`\ln`$.
 
 ## 1. Model and endpoints
 
@@ -14,9 +14,9 @@ All nonzero amplitudes are real and positive. Random phases or Gaussian nonzero 
 
 The von Neumann entropy is $`S = -\sum_i\lambda_i\log_2\lambda_i`$, with zero terms omitted. Rényi-2 entropy is $`-\log_2\mathrm{Tr}(\rho^2)`$; min-entropy is $`-\log_2\lambda_{\max}`$. Always $`0\le S\le\log_2 d = n/2`$.
 
-A singleton support is a computational-basis product state. Full support is $`\lvert+\rangle`$ raised to the $`n`$-fold tensor product and is also unentangled. A permutation-matrix support of size $`d`$ is maximally entangled. Thus support size alone does not specify an individual state's entropy. The curves here describe ensembles indexed by $`M`$, not a physical time evolution or a nested growth process.
+A singleton support is a computational-basis product state. Full support is $`\lvert+\rangle`$ raised to the $`n`$-fold tensor product and is also unentangled. A permutation-matrix support of size $`d`$ is maximally entangled. Thus support size alone does not specify an individual state's entropy. The mean curves describe ensembles indexed by $`M`$. A nested trajectory is a coupling of those ensembles by prefixes of one uniformly random permutation of all basis labels, as used in the [concentration theorem](ENTROPY_MAXIMUM.md). This construction is mathematical sampling.
 
-Uniform support sampling is invariant under bit permutations, so every fixed balanced cut has the same ensemble distribution. This does not imply that all cuts of an individual support have the same entropy.
+Uniform support sampling is invariant under bit permutations, so every fixed balanced cut has the same ensemble distribution. Different cuts of one support can have different entropies. The December concentration result quantifies simultaneous deviations from the mean along a random nested trajectory.
 
 ## 2. Exact mean reduced state
 
@@ -99,7 +99,7 @@ For every $`1/2<\gamma<3/4`$, the last two displayed contributions are smaller t
 \end{aligned}
 ```
 
-The deficit stays bounded by approximately one bit. This is not a statement that the absolute deficit vanishes, nor that the ensemble attains the Page mean.
+This gives a one-bit bound on the asymptotic deficit from the maximal entanglement of the cut. The sharper Page criterion is derived by the covariance method in the [entropy-maximum note](ENTROPY_MAXIMUM.md).
 
 The smallest correction to this purity background occurs when the sparse and rectangle terms balance, giving $`\gamma=2/3`$ and $`c=2^{-1/3}`$. The $`O(1)`$ correction to the resulting minimizer can be checked directly. Set
 
@@ -125,7 +125,14 @@ At $`\gamma=3/4`$ instead,
 \overline P=(2+c^2)N^{-1/2}+o(N^{-1/2}).
 ```
 
-This is the crossover where the rectangle term becomes comparable with the balanced-cut background. It is not a theorem about the von Neumann entropy maximum. The average-purity minimizer, the maximizer of average Rényi-2 entropy, and the maximizer of average von Neumann entropy are different optimization problems.
+This is the crossover where the rectangle term becomes comparable with the balanced-cut background. The independent entropy argument yields
+
+```math
+M_*\sim\frac{2N^{3/4}}{\sqrt{3\ln N}},\qquad
+\frac{M_{\rm pur}}{M_*}\longrightarrow0.
+```
+
+The purity minimizer lies in the Page regime while its size is parametrically smaller than the entropy-maximizing support. Maximizing average Rényi-2 entropy would require taking the negative logarithm before averaging.
 
 ## 5. Exact diagonal and residue bounds
 
@@ -148,7 +155,7 @@ This is a cut-specific computational-basis statement. Applying a global QFT chan
 
 ## 6. Approximations and reference ensembles
 
-The dense-bulk ansatz uses the uniform-mode eigenvalue $`\lambda`$ of $`\mathbb E[\rho]`$ as an estimate for a separated sample eigenvalue, then assigns the remaining weight a Page-like bulk:
+The historical dense-bulk ansatz implemented in the released code uses the uniform-mode eigenvalue $`\lambda`$ of $`\mathbb E[\rho]`$ as an estimate for a separated sample eigenvalue, then assigns the remaining weight a Page-like bulk:
 
 ```math
 \begin{aligned}
@@ -157,7 +164,13 @@ h_2(\lambda) &= -\lambda\log_2\lambda-(1-\lambda)\log_2(1-\lambda).
 \end{aligned}
 ```
 
-The mean-state formula is exact. The identification of its eigenvalue with a typical separated eigenvalue, the bulk shape, and this entropy expression are approximations. Algebraically equivalent formulas and one spectral plot do not establish their accuracy uniformly in $`M`$ or $`n`$.
+The mean-state formula is exact. The identification of its eigenvalue with a typical separated eigenvalue, the bulk shape, and the resulting entropy expression are heuristic steps. The [December analysis](ENTROPY_MAXIMUM.md) instead separates the uniform product component with squared overlap $`p=M/N`$ and bounds the mean absolute entropy separation error by $`O(\ln d/d)`$. For $`q=M/d`$ tending to infinity, the resulting leading formula is
+
+```math
+\overline S_M=h_2(p)+(1-p)\left[\log_2 d-\frac{1}{2\ln2}\right]+o(1).
+```
+
+Here the entropy is in bits. The leading formula alone cannot locate the maximum. For that purpose, a joint dimension-occupancy expansion of the centred covariance entropy resolves the $`1/(3q)`$ term in nats with a controlled remainder. The original heuristic remains available for reproducing historical comparisons.
 
 The Page mean for a complex Haar-random pure state across a $`d`$-by-$`d`$ cut is
 
@@ -169,14 +182,16 @@ where $`H_j`$ is the $`j`$-th harmonic number. It is a reference average for a d
 
 ## 7. Numerical evidence
 
+The [December dataset](../data/entropy_maximum/README.md) compares prescribed support sizes and paired entropy differences for original and centred matrices. It includes 23,552 profile records and 3,936 four-size records across five system sizes. The error in predicted entropy is decomposed into the exact separation term, the centred coefficient's deviation from one third, and the binary entropy remainder. The historical table is retained for a separate descriptive comparison.
+
 The retained peak table fits $`\log_2\widehat M=0.703541n-0.357734`$ over eleven even sizes $`n=10`$–$`30`$. This is a descriptive regression of historical point estimates. The original global-search records are incomplete, especially for $`n=22`$–$`30`$. Local checks near the supplied centers cannot recover global optimality or supply the original search uncertainty. See [provenance](../PROVENANCE.md).
 
 | Figure | What is shown | Scope |
 |---|---|---|
 | [1](../outputs/fig1/fig1_concentration.png) | Support-size curves and cut sampling | Finite ensemble samples |
-| [2](../outputs/fig2/fig2_peak_scaling.png) | Historical peak table and regressions | No asymptotic exponent established |
+| [2](../outputs/fig2/fig2_peak_scaling.png) | Historical peak table and regressions | Historical point estimates and fits only |
 | [3](../outputs/fig3/fig3_spectral_bulk.png) | Spectrum and a bulk comparison | One sampled $`n=24`$ state |
-| [4](../outputs/fig4/fig4_approximation.png) | Sparse and dense approximations | Numerical comparison, not a uniform error theorem |
+| [4](../outputs/fig4/fig4_approximation.png) | Legacy sparse and dense approximations | Historical numerical comparison |
 | [5](../outputs/fig5/fig5_qft_residue_controls.png) | Almost-prime supports and matched ensembles | Paired computational/Fourier comparisons at $`n=14`$ |
 | [6](../outputs/fig6/fig6_renyi.png) | Several Rényi entropy curves | Different entropy orders need not peak together |
 | [7](../outputs/fig7/fig7_partitions.png) | Entropy over sampled balanced cuts | Two selected $`n=20`$ states |
@@ -185,9 +200,9 @@ The QFT uses the positive-exponent convention, implemented by NumPy's orthonorma
 
 ## 8. Open scientific questions
 
-1. Determine the asymptotic maximizer of the mean von Neumann entropy, with error control; the purity calculation alone does not do this.
-2. Establish a quantitative dense-bulk approximation for this fixed-cardinality, positive-amplitude ensemble, with a stated regime and finite-size errors.
-3. Compare the exact formulas and their consequences directly with existing fixed-size subset-state moment calculations before making a novelty claim.
-4. Recover or replace the missing global-search evidence if the high-$`n`$ numerical peak law is retained as a central contribution.
+1. Resolve the leading finite-size correction due to incomplete separation of the uniform and centred Schmidt spaces.
+2. Determine the distribution of fluctuations of maximizing supports along a random ordering, including the rate of convergence of the peak location.
+3. Investigate finite-size global maxima and uncertainty where computationally feasible. The historical global-search records through $`n=30`$ remain incomplete.
+4. Assess the scope of the analytical contribution against prior sparse covariance and fixed-size subset-state results. Internal mathematical and computational checks do not establish priority.
 
-The present cleanup strengthens the repository's reliability and boundaries. It does not settle these research questions.
+The entropy maximum and Page criterion are now addressed by the [December analysis](ENTROPY_MAXIMUM.md). The exact formulas and older experiments above remain useful as complementary checks and comparisons.

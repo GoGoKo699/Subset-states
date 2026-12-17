@@ -17,10 +17,31 @@ FORBIDDEN = {'.tex', '.bib', '.sty', '.cls', '.aux', '.bbl', '.blg', '.pdf'}
 def main() -> None:
     errors: list[str] = []
     manifest = json.loads((ROOT / 'validation/evidence_sha256.json').read_text())
-    for name, expected in manifest['files'].items():
+    new = json.loads((ROOT / 'validation/entropy_maximum_sha256.json').read_text())
+    if set(manifest['files']) & set(new['files']):
+        errors.append('new and historical evidence manifests overlap')
+    actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'data/entropy_maximum').glob('*.csv')}
+    if actual != set(new['files']):
+        errors.append('December CSV files differ from their manifest inventory')
+    for name, expected in (manifest['files'] | new['files']).items():
         path = ROOT / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             errors.append(f'released evidence changed or missing: {name}')
+    for name, expected in new['reconstructed_raw_csv_sha256'].items():
+        stem = Path(name).stem
+        shards = sorted((ROOT / 'data/entropy_maximum').glob(f'{stem}_*.csv'))
+        digest = hashlib.sha256()
+        header = None
+        for path in shards:
+            first, sep, rest = path.read_bytes().partition(b'\n')
+            if header is None:
+                header = first
+                digest.update(first + sep)
+            elif first != header:
+                errors.append(f'raw CSV shard header differs: {path.name}')
+            digest.update(rest)
+        if not shards or digest.hexdigest() != expected:
+            errors.append(f'reconstructed raw CSV has changed: {name}')
     files = [p for p in ROOT.rglob('*') if p.is_file()
              and not any(part in SKIP or part.endswith('.egg-info') for part in p.relative_to(ROOT).parts)]
     for path in files:
@@ -38,7 +59,7 @@ def main() -> None:
         print('\n'.join(errors), file=sys.stderr)
         raise SystemExit(1)
     docs = sum(p.suffix == '.md' for p in files)
-    print(f'PASS: {len(manifest["files"])} evidence checksums; {docs} Markdown documents; '
+    print(f'PASS: {len(manifest["files"]) + len(new["files"])} evidence checksums; {docs} Markdown documents; '
           'native mathematics; local link paths and fragments; no TeX/PDF artifacts.')
 
 
